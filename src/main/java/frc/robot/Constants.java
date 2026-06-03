@@ -19,8 +19,8 @@ public class Constants {
     }
 
     public class Climb {
-        public static final int kTopLimitSwitchDIOPort = 5;
-        public static final int kBottomLimitSwitchDIOPort = 7;
+        public static final int kTopLimitSwitchDIOPort = 7;
+        public static final int kBottomLimitSwitchDIOPort = 6;
         public static final int kTopMotorCANID = 10;
         public static final int kBottomMotorCANID = 11;
         public static final double kMotorSpeed = .2;
@@ -57,8 +57,8 @@ public class Constants {
     }
 
     public class Intake{
-        public static final int kUpLimitSwitchDIOPort = 8;
-        public static final int kDownLimitSwitchDIOPort = 9;
+        public static final int kUpLimitSwitchDIOPort = 1;
+        public static final int kDownLimitSwitchDIOPort = 2;
         public static final int kRunMotorCANID = 6;
         public static final int kDeployMotorCANID = 5;
         public static final double kDeployMotorUpSpeed = 0.35;

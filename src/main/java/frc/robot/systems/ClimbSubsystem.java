@@ -7,7 +7,7 @@ import com.revrobotics.spark.SparkMax;
 import edu.wpi.first.wpilibj.DigitalInput;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants.Climb;
-import frc.robot.Constants.Intake;
+// import frc.robot.Constants.Intake;
 
 public class ClimbSubsystem extends SubsystemBase {
     public static final SparkMaxConfig climbUp  = new SparkMaxConfig();
@@ -19,9 +19,9 @@ public class ClimbSubsystem extends SubsystemBase {
         new SparkMax(Climb.kBottomMotorCANID, MotorType.kBrushless);
     
     public static final DigitalInput m_climbTopLimitSwitch = 
-        new DigitalInput(Intake.kUpLimitSwitchDIOPort);
+        new DigitalInput(Climb.kTopLimitSwitchDIOPort);
     public static final DigitalInput m_climbBottomLimitSwitch = 
-        new DigitalInput(Intake.kDownLimitSwitchDIOPort);
+        new DigitalInput(Climb.kBottomLimitSwitchDIOPort);
 
 
     public void ClimbSubsystems() {

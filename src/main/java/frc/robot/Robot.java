@@ -7,10 +7,11 @@ import frc.robot.systems.TankDriveSubsystem;
 import frc.robot.systems.TankDriveSubsystem.TankDriveSubsystems;
 import frc.robot.systems.ClimbSubsystem;
 import frc.robot.systems.IntakeSubsystem;
+// import frc.robot.commands.ClimbDown;
 // import frc.robot.commands.ClimbUp;
 import frc.robot.commands.Drive;
-// import edu.wpi.first.hal.DIOJNI;
-
+import frc.robot.commands.IntakeDeploy;
+import frc.robot.commands.Shoot;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
 import edu.wpi.first.wpilibj.TimedRobot;
@@ -23,25 +24,21 @@ import com.revrobotics.ResetMode;
 public class Robot extends TimedRobot {
   // definitions and objects. see config for ids
 
-  // general objects (not specific to a subsystem)
-  private Command m_driveCommand = null;
-  private Command m_intakeDeployCommand = null;
-  // private Command m_runIntakeInCommand = null;
-  // private Command m_runIntakeOutCommand = null;
-  private Command m_ClimbUpCommand = null;
-  private Command m_ClimbDownCommand = null;
-  private Command m_shootCommand = null;
-
-
   // create a TankDriveSubsystem instance and wire the Drive command to it
   private final TankDriveSubsystem m_tankDrive = new TankDriveSubsystem();
-  // private final IntakeSubsystem m_intakeGeneral = new IntakeSubsystem();
+  private final IntakeSubsystem m_intakeGeneral = new IntakeSubsystem();
   // private final ClimbSubsystem m_climbGeneral = new ClimbSubsystem();
   public final static ShootSubsystem m_shootSubsystem = new ShootSubsystem();
-  {
-    // initialize the drive command with the tank drive subsystem instance
-    m_driveCommand = new Drive(m_tankDrive);
-  }
+
+  // general objects (not specific to a subsystem)
+  private Command m_driveCommand = new Drive(m_tankDrive);;
+  private Command m_intakeDeployCommand = new IntakeDeploy(m_intakeGeneral);
+  // private Command m_runIntakeInCommand = null;
+  // private Command m_runIntakeOutCommand = null;
+  // private Command m_ClimbUpCommand = new ClimbUp(m_climbGeneral);
+  // private Command m_ClimbDownCommand = new ClimbDown(m_climbGeneral);
+  private Command m_shootCommand = new Shoot(m_shootSubsystem);
+
   // cam stuff
    Thread m_visionThread; 
   
@@ -113,18 +110,18 @@ public class Robot extends TimedRobot {
       }
 
     // climb
-      if (!m_ClimbDownCommand.isScheduled() & !ClimbSubsystem.m_climbTopLimitSwitch.get() & 
-        General.m_controller.getPOV() == 0) {
-          CommandScheduler.getInstance().schedule(m_ClimbUpCommand);
-          CommandScheduler.getInstance().run();
-      } else if (!m_ClimbUpCommand.isScheduled() & !ClimbSubsystem.m_climbBottomLimitSwitch.get() & 
-        General.m_controller.getPOV() == 180) {
-          CommandScheduler.getInstance().schedule(m_ClimbDownCommand);
-          CommandScheduler.getInstance().run();
-      } else {
-        ClimbSubsystem.m_climbTop.set(0);
-        ClimbSubsystem.m_climbBottom.set(0);
-      }
+      // if (!m_ClimbDownCommand.isScheduled() & !ClimbSubsystem.m_climbTopLimitSwitch.get() & 
+      //   General.m_controller.getPOV() == 0) {
+      //     CommandScheduler.getInstance().schedule(m_ClimbUpCommand);
+      //     CommandScheduler.getInstance().run();
+      // } else if (!m_ClimbUpCommand.isScheduled() & !ClimbSubsystem.m_climbBottomLimitSwitch.get() & 
+      //   General.m_controller.getPOV() == 180) {
+      //     CommandScheduler.getInstance().schedule(m_ClimbDownCommand);
+      //     CommandScheduler.getInstance().run();
+      // } else {
+      //   ClimbSubsystem.m_climbTop.set(0);
+      //   ClimbSubsystem.m_climbBottom.set(0);
+      // }
 
     // shoot
     if (General.m_controller.getXButton()) {

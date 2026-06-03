@@ -7,8 +7,12 @@ import frc.robot.Constants.General;
 import frc.robot.Constants.Shooter;
 
 public class Shoot extends Command {
-    public Shoot() {
+  @SuppressWarnings("unused")
+  private final ShootSubsystem m_shootSubsystem;
+
+    public Shoot(ShootSubsystem subsystem) {
         // Use addRequirements() here to declare subsystem dependencies.
+        m_shootSubsystem = subsystem;
         // addRequirements(Robot.m_shootSubsystem);
     }
 
