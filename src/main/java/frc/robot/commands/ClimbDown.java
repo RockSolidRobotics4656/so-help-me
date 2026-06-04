@@ -27,7 +27,7 @@ public class ClimbDown extends Command {
 
     @Override
     public void execute() {
-        System.out.println("we have f###### climb (down)");
+        System.out.println("we have climb (down)");
         if (/*General.m_controller.getLeftTriggerAxis() > .5 &*/ General.m_controller.getPOV() == 180 & 
             !ClimbSubsystem.m_climbBottomLimitSwitch.get()) {
                 ClimbSubsystem.m_climbTop.set(General.m_controller.getRightY() * Climb.kClimbSpeed);

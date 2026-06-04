@@ -13,7 +13,7 @@ public class IntakeRun extends Command {
 
     @Override
     public void execute() {
-        System.out.println("we have f###### intake run");
+        System.out.println("we have intake run");
         if (General.m_controller.getRightBumperButton()) {
             IntakeSubsystem.m_runIntakeMotor.set(Intake.kRunMotorSpeed);
         } else if (General.m_controller.getLeftTriggerAxis() > .5 & 

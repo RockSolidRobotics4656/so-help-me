@@ -30,7 +30,7 @@ public class IntakeDeploy extends Command {
 
     @Override
     public void execute() {
-        System.out.println("we have f###### intake deploy");
+        System.out.println("we have intake deploy");
         if (!IntakeSubsystem.m_intakeDownLimitSwitch.get() & General.m_controller.getBButton()) {
             IntakeSubsystem.m_deployIntakeMotor.set(Intake.kDeployMotorDownSpeed);
         } else if (!IntakeSubsystem.m_intakeUpLimitSwitch.get() & 
