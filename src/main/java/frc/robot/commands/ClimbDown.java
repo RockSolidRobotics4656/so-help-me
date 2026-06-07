@@ -13,7 +13,6 @@ public class ClimbDown extends Command {
     
     public ClimbDown(ClimbSubsystem climbsubsystem) {
             m_climbsubsystem = climbsubsystem;
-        //addRequirements(climbsubsystem, );
     }
 
     @Override
@@ -28,11 +27,13 @@ public class ClimbDown extends Command {
     @Override
     public void execute() {
         System.out.println("we have climb (down)");
-        if (/*General.m_controller.getLeftTriggerAxis() > .5 &*/ General.m_controller.getPOV() == 180 & 
+        if (General.m_controller.getPOV() == 180 & 
             !ClimbSubsystem.m_climbBottomLimitSwitch.get()) {
+                // climb on down
                 ClimbSubsystem.m_climbTop.set(General.m_controller.getRightY() * Climb.kClimbSpeed);
                 ClimbSubsystem.m_climbBottom.set(General.m_controller.getRightY() * Climb.kClimbSpeed);
         } else {
+            // stop.
             ClimbSubsystem.m_climbTop.set(0);
             ClimbSubsystem.m_climbBottom.set(0);
         }

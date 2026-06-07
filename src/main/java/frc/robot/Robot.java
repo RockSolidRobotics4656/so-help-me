@@ -6,24 +6,24 @@ import frc.robot.systems.TankDriveSubsystem;
 import frc.robot.systems.TankDriveSubsystem.TankDriveSubsystems;
 import frc.robot.systems.ClimbSubsystem;
 import frc.robot.systems.IntakeSubsystem;
+
 import frc.robot.commands.ClimbDown;
 import frc.robot.commands.ClimbUp;
 import frc.robot.commands.Drive;
 import frc.robot.commands.IntakeDeploy;
 import frc.robot.commands.IntakeRun;
 import frc.robot.commands.Shoot;
+
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
 import edu.wpi.first.wpilibj.TimedRobot;
-// import edu.wpi.first.wpilibj.Timer;
 import edu.wpi.first.cameraserver.CameraServer;
+
 import com.revrobotics.PersistMode;
 import com.revrobotics.ResetMode;
 
 /* ----------------------------------------------------------------- */
 public class Robot extends TimedRobot {
-  // definitions and objects. see config for ids
-
   // create a TankDriveSubsystem instance and wire the Drive command to it
   private final TankDriveSubsystem m_tankDrive = new TankDriveSubsystem();
   private final IntakeSubsystem m_intakeGeneral = new IntakeSubsystem();
@@ -43,11 +43,6 @@ public class Robot extends TimedRobot {
   
   // command scheduler
   CommandScheduler m_commandScheduler = CommandScheduler.getInstance();
-    // CommandXboxController commandController = new CommandXboxController(1); // Creates a CommandXboxController on port 1.    Trigger x = commandController.x();
-    // Trigger y = commandController.y();
-    // Trigger b = commandController.b();
-
-/* Called once at the beginning of the robot program. */
   
   public Robot() {
     new TankDriveSubsystem();

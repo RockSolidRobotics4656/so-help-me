@@ -11,11 +11,9 @@ public class Shoot extends Command {
   private final ShootSubsystem m_shootSubsystem;
 
     public Shoot(ShootSubsystem subsystem) {
-        // Use addRequirements() here to declare subsystem dependencies.
         m_shootSubsystem = subsystem;
     }
 
-    // Called when the command is initially scheduled.
     @Override
     public void initialize() {
       if (General.m_controller.getXButtonPressed() & !ShootSubsystem.shootIsMoving) {
@@ -34,6 +32,7 @@ public class Shoot extends Command {
       if (General.m_controller.getXButton() & 
         (Timer.getTimestamp() -ShootSubsystem.shootStartTime) > (Shooter.kKickDelay - 0.1) &
         (Timer.getTimestamp() -ShootSubsystem.shootStartTime) < Shooter.kKickDelay) {
+          // kick ready to flip
           ShootSubsystem.m_backKickMotor.set(0);
           ShootSubsystem.m_frontKickMotor.set(0);
       }
@@ -41,6 +40,7 @@ public class Shoot extends Command {
       if (General.m_controller.getXButton() & 
         (Timer.getTimestamp() -ShootSubsystem.shootStartTime) > Shooter.kKickDelay) {
           System.out.println("start kick");
+          // kick be kickin'
           ShootSubsystem.m_shootMotor.set(Shooter.kRunMotorSpeed);
           ShootSubsystem.m_backKickMotor.set(Shooter.kKickMotorSpeed);
           ShootSubsystem.m_frontKickMotor.set(Shooter.kFrontKickMotorSpeed);
@@ -48,6 +48,7 @@ public class Shoot extends Command {
 
       if (General.m_controller.getXButtonReleased() & ShootSubsystem.shootIsMoving) {
           System.out.println("Shoot Stopper");
+          // STOP EVERYTHING NOW!
           ShootSubsystem.m_shootMotor.set(Shooter.kStoppedMotor);
           ShootSubsystem.m_backKickMotor.set(Shooter.kStoppedMotor);
           ShootSubsystem.m_frontKickMotor.set(Shooter.kStoppedMotor);

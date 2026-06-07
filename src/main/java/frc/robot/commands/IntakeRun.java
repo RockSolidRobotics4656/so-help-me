@@ -26,17 +26,20 @@ public class IntakeRun extends Command {
     public void execute() {
         System.out.println("we have intake run");
         if (General.m_controller.getRightBumperButton()) {
-            // assign config for normal/reversed
+            // run inward
             IntakeSubsystem.m_runIntakeMotor.configure(IntakeSubsystem.runIntakeInConfig, 
                 ResetMode.kResetSafeParameters, PersistMode.kNoPersistParameters);
             IntakeSubsystem.m_runIntakeMotor.set(Intake.kRunMotorSpeed);
         } else if (General.m_controller.getLeftBumperButton()) {
+            // run outward
             IntakeSubsystem.m_runIntakeMotor.configure(IntakeSubsystem.runIntakeOutConfig, 
                 ResetMode.kResetSafeParameters, PersistMode.kNoPersistParameters);
             IntakeSubsystem.m_runIntakeMotor.set(Intake.kRunMotorSpeed);
         } else {
+            // stop for both
             IntakeSubsystem.m_runIntakeMotor.set(0);
         }
+        
     }
 
     @Override
