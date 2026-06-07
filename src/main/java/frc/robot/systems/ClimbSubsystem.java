@@ -10,8 +10,8 @@ import frc.robot.Constants.Climb;
 // import frc.robot.Constants.Intake;
 
 public class ClimbSubsystem extends SubsystemBase {
-    public static final SparkMaxConfig climbUp  = new SparkMaxConfig();
-    public static final SparkMaxConfig climbDown  = new SparkMaxConfig();
+    public static final SparkMaxConfig climbUpConfig  = new SparkMaxConfig();
+    public static final SparkMaxConfig climbDownConfig  = new SparkMaxConfig();
 
     public static final SparkMax m_climbTop = 
         new SparkMax(Climb.kTopMotorCANID, MotorType.kBrushless);
@@ -25,8 +25,8 @@ public class ClimbSubsystem extends SubsystemBase {
 
 
     public void ClimbSubsystems() {
-            climbUp.inverted(false);
-            climbDown.inverted(true);
+            climbUpConfig.inverted(false);
+            climbDownConfig.inverted(true);
     }
 
 }

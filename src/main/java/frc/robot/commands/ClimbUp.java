@@ -21,9 +21,9 @@ public class ClimbUp extends Command {
     @Override
     public void initialize() {
         System.out.println("drive configured fully");
-        ClimbSubsystem.m_climbTop.configure(ClimbSubsystem.climbUp, 
+        ClimbSubsystem.m_climbTop.configure(ClimbSubsystem.climbUpConfig, 
             ResetMode.kResetSafeParameters, PersistMode.kNoPersistParameters);
-        ClimbSubsystem.m_climbBottom.configure(ClimbSubsystem.climbDown, 
+        ClimbSubsystem.m_climbBottom.configure(ClimbSubsystem.climbDownConfig, 
             ResetMode.kResetSafeParameters, PersistMode.kNoPersistParameters);
     }
 

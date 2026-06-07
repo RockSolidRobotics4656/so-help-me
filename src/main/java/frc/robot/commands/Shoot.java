@@ -13,7 +13,6 @@ public class Shoot extends Command {
     public Shoot(ShootSubsystem subsystem) {
         // Use addRequirements() here to declare subsystem dependencies.
         m_shootSubsystem = subsystem;
-        // addRequirements(Robot.m_shootSubsystem);
     }
 
     // Called when the command is initially scheduled.
